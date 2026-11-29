@@ -35,7 +35,9 @@ local PawnIncompatibleAddons =
 {
 	["ClassCodex"] = "Class Codex",
 	["CombatNumbersSeparator"] = "Combat Numbers Separator",
+	["DaylightUI_Tooltip"] = "DaylightUI Tooltips by Daylight",
 	["FreeUI"] = "FreeUI",
+	["SpellPowerCoefficients"] = "SpellPowerCoefficients",
 }
 
 -- Name of our private tooltip defined in PawnUI.xml

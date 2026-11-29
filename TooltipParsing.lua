@@ -42,6 +42,7 @@ PawnKillLines =
 	"^ \n$", -- The blank line before set items before WoW 2.3
 	" %(%d+/%d+%)$", -- The (1/8) on set items for all versions of WoW
 	"（%d+/%d+）$", -- The (1/8) on set items in Traditional Chinese
+	"^|cffffd100If equipped:", -- SpellPowerCoefficients compatibility (it's only English as of version 1.0.2)
 }
 -- MobInfo-2 compatibility
 if MI_LightBlue and MI_TXT_DROPPED_BY then
