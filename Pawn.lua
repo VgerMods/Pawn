@@ -35,7 +35,7 @@ local PawnIncompatibleAddons =
 {
 	["ClassCodex"] = "Class Codex",
 	["CombatNumbersSeparator"] = "Combat Numbers Separator",
-	["DaylightUI_Tooltip"] = "DaylightUI Tooltips by Daylight",
+	["DaylightUI_Tooltip"] = "DaylightUI",
 	["FreeUI"] = "FreeUI",
 	["SpellPowerCoefficients"] = "SpellPowerCoefficients",
 }
@@ -566,6 +566,24 @@ function PawnOnLogout()
 	end
 end
 
+local function GetDaylightUIProfile()
+	if not DaylightUIDB then return nil end
+	local FirstName, LastName = UnitName("player")
+	local RealmName = GetNormalizedRealmName()
+	local CharacterName = FirstName .. (LastName and (" " .. LastName) or "") .. "-" .. RealmName
+
+	local ProfileName = DaylightUIDB.characters[CharacterName].profile
+	if not ProfileName then return nil end
+
+	return DaylightUIDB.profileData[ProfileName]
+end
+
+local function IsDaylightUIConfiguredProperly()
+	local Profile = GetDaylightUIProfile()
+	if not Profile or not Profile.modules or not Profile.modules.Tooltip then return false end
+	return Profile.modules.Tooltip.style == "simple" and Profile.modules.Tooltip.greenStats == false
+end
+
 function PawnOnAddonLoaded(AddonName)
 	-- Is Pawn hasn't initialized yet, skip this.  We'll rerun this from PawnInitialize later.
 	if not PawnIsInitialized then return end
@@ -596,6 +614,12 @@ function PawnOnAddonLoaded(AddonName)
 				return
 			end
 			tinsert(PawnIncompatibilitiesDetected.AddOns, { Name = PawnIncompatibleAddons[AddonName], Fix = "To fix it, go to Class Codex's options, in the Tooltips section, and uncheck Stat Priority Ranks. Then /reload." } )
+		elseif AddonName == "DaylightUI_Tooltip" then
+			if IsDaylightUIConfiguredProperly() then
+				-- Acceptable workaround, so don't warn.
+				return
+			end
+			tinsert(PawnIncompatibilitiesDetected.AddOns, { Name = PawnIncompatibleAddons[AddonName], Fix = "To fix it, go to DaylightUI's options, in the Tooltips section, change Tooltip Style to Simple, and then in the Item and Spell Lines section, uncheck Short, Colored Item Stats. Then /reload." } )
 		else
 			tinsert(PawnIncompatibilitiesDetected.AddOns, { Name = PawnIncompatibleAddons[AddonName] } )
 		end

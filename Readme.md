@@ -74,8 +74,8 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 
 ### Version 2.14.9
 
-* Added a compatibility warning for DaylightUI Tooltips by Daylight. (The rest of DaylightUI is fine, but the Tooltips module causes Pawn to miss stats on items and give incorrect advice.)
-* Pawn is now compatible with SpellPowerCoefficients.
+* Added a compatibility warning for DaylightUI Tooltips by Daylight, with instructions on which settings need to be changed to make it compatible with Pawn.
+* Pawn is now compatible with SpellPowerCoefficients without additional changes.
 * Added a note to the Compare tab to mention that you can also bind keys.
 
 ### Version 2.14.8
