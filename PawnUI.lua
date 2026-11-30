@@ -2740,6 +2740,8 @@ function PawnUISwitchToTab(Tab)
 			ErrorText = ErrorText .. "\n\n"
 		end
 
+		ErrorText = ErrorText .. VgerCore.Color.Silver .. "Addon conflicts aren't intentional; it's just how addons work. Pawn can't give you accurate advice until these are resolved.\n\n" .. VgerCore.Color.Reset
+
 		ErrorText = ErrorText .. VgerCore.Color.Silver .. "You're using Pawn " .. C_AddOns.GetAddOnMetadata("Pawn", "Version") .. " on WoW " .. GetBuildInfo() .. " " .. GetLocale() .. "." .. VgerCore.Color.Reset
 
 		PawnUIFrame_IncompatibiltyLabel:SetText(ErrorText)

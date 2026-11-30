@@ -79,6 +79,7 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 	* Custom stat weights that you typed or imported from a simulator were not affected.
 	* Versions of the game that use expertise *rating* (Burning Crusade Classic, Mists of Pandaria Classic, etc.) were not affected.
 	* Thanks RasmusKD!
+* Added some details to better explain what why an addon compatibility warning is appearing.
 
 ### Version 2.14.9
 
