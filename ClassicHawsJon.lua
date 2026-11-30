@@ -13,7 +13,7 @@
 
 local ScaleProviderName = "Classic"
 
-PawnClassicLastUpdatedVersion = 2.1402
+PawnClassicLastUpdatedVersion = 2.1410
 
 
 function PawnClassicScaleProvider_AddScales()
@@ -31,7 +31,7 @@ function PawnClassicScaleProvider_AddScales()
 		SpellCritRatingPer = 8
 		HasteRatingPer = 8.03
 		SpellHasteRatingPer = 8.03
-		ExpertiseRatingPer = 2.34483
+		ExpertiseRatingPer = 9.37931 -- 2.34483 for 1 expertise point times 4 points per 1%
 		ArmorPenetrationPer = 3.75
 		SpellPenetrationPer = 1
 		DefenseRatingPer = 1.5

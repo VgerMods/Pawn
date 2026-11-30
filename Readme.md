@@ -74,6 +74,12 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 
 ### Version 2.14.10
 
+* Classic Era and Forever: Fixed a problem with the default stat weights for expertise ("Reduces chance to be dodged or parried") for all classes and specs that was causing expertise to be undervalued.
+	* Pawn's default stat weights for 1% of expertise were meant for 1 *point* of expertise, but 1% of expertise is actually 4 points, so the weights were ¼ of what they were intended to be.
+	* Custom stat weights that you typed or imported from a simulator were not affected.
+	* Versions of the game that use expertise *rating* (Burning Crusade Classic, Mists of Pandaria Classic, etc.) were not affected.
+	* Thanks RasmusKD!
+
 ### Version 2.14.9
 
 * Added a compatibility warning for DaylightUI Tooltips by Daylight, with instructions on which settings need to be changed to make it compatible with Pawn.
