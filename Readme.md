@@ -72,6 +72,8 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 
 ## Updates
 
+### Version 2.14.11
+
 ### Version 2.14.10
 
 * Classic Era and Forever: Fixed a problem with the default stat weights for expertise ("Reduces chance to be dodged or parried") for all classes and specs that was causing expertise to be undervalued.
