@@ -572,7 +572,9 @@ local function GetDaylightUIProfile()
 	local RealmName = GetNormalizedRealmName()
 	local CharacterName = FirstName .. (LastName and (" " .. LastName) or "") .. "-" .. RealmName
 
-	local ProfileName = DaylightUIDB.characters[CharacterName].profile
+	local CharacterInfo = DaylightUIDB.characters[CharacterName]
+	if not CharacterInfo then return nil end
+	local ProfileName = CharacterInfo.profile
 	if not ProfileName then return nil end
 
 	return DaylightUIDB.profileData[ProfileName]
