@@ -74,6 +74,7 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 
 ### Version 2.14.11
 
+* Removed the compatibility warning about DaylightUI Tooltips by Daylight. The two addons can now coexist without changing any options as of Pawn 2.14.11 and DaylightUI 2.5.4. (Thanks DaylightUI devs! DaylightUI is super cool; go check it out.)
 * When you have an item equipped that has a value of 0 for a visible scale, Pawn will no longer show every other item that can fit in that slot as an upgrade.
 	* The most common reason this might happen is the special "Rogue: Off Hand" scale that is visible by default for rogues in Classic and Forever: it's only intended to be used when evaluating off-hand weapons, so weapons that can only be held in the main hand have a value of 0 for that scale. Then, a worthless weapon like Skinning Knife appears as an upgrade because while it sucks, it's still an infinitely better off-hand weapon than a weapon that can't even be held in the off hand. So starting in this version, Pawn will instead skip over the main slot and only items that are better than your current off-hand item will appear as upgrades.
 
