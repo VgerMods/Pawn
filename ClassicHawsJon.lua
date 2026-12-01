@@ -1408,9 +1408,16 @@ function PawnClassicScaleProvider_AddScales()
 				PawnEnableAllScalesForClass()
 			end
 		end
+		-- For rogues, hide the "Rogue: Off Hand" scale by default if present in this version of WoW, including a one-time hide after updating to 2.14.12.
+		if PawnClassicScaleProviderOptions.LastAdded < 4 and Class == "ROGUE" then
+			local RogueOffHandScaleName = "\"Classic\":ROGUE"
+			if PawnDoesScaleExist(RogueOffHandScaleName) then
+				PawnSetScaleVisible(RogueOffHandScaleName, false)
+			end
+		end
 	end
 
-	PawnClassicScaleProviderOptions.LastAdded = 3
+	PawnClassicScaleProviderOptions.LastAdded = 4
 
 	-- After this function terminates there's no need for it anymore, so cause it to self-destruct to save memory.
 	PawnClassicScaleProvider_AddScales = nil
