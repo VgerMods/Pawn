@@ -72,6 +72,8 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 
 ## Updates
 
+### Version 2.14.12
+
 ### Version 2.14.11
 
 * Removed the compatibility warning about DaylightUI Tooltips by Daylight. The two addons can now coexist without changing any options as of Pawn 2.14.11 and DaylightUI 2.5.4. (Thanks DaylightUI devs! DaylightUI is super cool; go check it out.)
