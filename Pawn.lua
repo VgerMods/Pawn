@@ -3751,7 +3751,14 @@ function PawnIsItemAnUpgrade(Item, DoNotRescan)
 				local ThisValue
 				local NewTableEntry
 
+				local ShowUpgradeDebug = false
+				if ShowUpgradeDebug then
+					VgerCore.Message("")
+					VgerCore.Message("Checking to see if item is upgrade: " .. tostring(Item.Name))
+				end
+
 				while InvType do
+					if ShowUpgradeDebug then VgerCore.Message("Evaluating for " .. InvType) end
 					local BestData
 					if PawnOptions.UpgradeTracking and not CompareUsingItemLevelOnly then
 						BestData = CharacterOptions.BestItems[InvType]
@@ -3790,6 +3797,7 @@ function PawnIsItemAnUpgrade(Item, DoNotRescan)
 						end
 
 						if Value1 and Value2 then
+							if ShowUpgradeDebug then VgerCore.Message("Two items for this slot; sorting them now") end
 							if Value1 >= Value2 then
 								BestData = { Value1, ItemLink1, PawnGetMaxLevelItemIsUsefulHeirloom(Item1), Value2, ItemLink2, PawnGetMaxLevelItemIsUsefulHeirloom(Item2) }
 							else
@@ -3802,13 +3810,32 @@ function PawnIsItemAnUpgrade(Item, DoNotRescan)
 						elseif Value2 and not Value1 then
 							BestData = { Value2, ItemLink2, PawnGetMaxLevelItemIsUsefulHeirloom(Item2) }
 						end
-					end
+					end -- if upgrade tracking is disabled
+
 					if BestData then
-						local BestValue = BestData[4] or BestData[1]
-						local BestItem = BestData[5] or BestData[2]
-						-- local BestMaxHeirloomLevel = BestData[6] or BestData[3]
+						-- If there are two items to compare against, we actually want the second-best one, with one exception:
+						-- If the second-best item has a value of 0, we want to compare against the best.
+						-- This handles an edge case for the "Rogue: Off Hand" scale in Classic, for players with a MH weapon.
+						-- Without this special case, equipped MH weapons have a value of 0 so any 1H or OH weapon appears as an upgrade, because any item is better than one worth 0.
+						-- This doesn't affect things when upgrade tracking is on, because in that case items with value 0 don't get added to the best-items lists.
+						local BestValue, BestItem
+						if BestData[4] == nil or BestData[4] == 0 then
+							BestValue = BestData[1]
+							BestItem = BestData[2]
+						else
+							BestValue = BestData[4]
+							BestItem = BestData[5]
+						end
 						if BestValue then
-							-- Don't bother looking for this item's value if we don't have a best item for this slot.
+							if ShowUpgradeDebug then
+								VgerCore.Message("Best items:")
+								if BestData[5] then
+									VgerCore.Message(BestData[5] and ("(" .. tostring(BestData[4]) .. ") " .. BestData[5]) or "nil")
+								end
+								if BestData[2] then
+									VgerCore.Message(BestData[2] and ("(" .. tostring(BestData[1]) .. ") " .. BestData[2]) or "nil")
+								end
+							end
 							if not ThisValue then
 								if CompareUsingItemLevelOnly then
 									ThisValue = Item.Level
@@ -3831,6 +3858,7 @@ function PawnIsItemAnUpgrade(Item, DoNotRescan)
 								break
 							elseif TwoSlotsForThisItemType and BestData[4] == nil then
 								-- There's an empty slot for this item to go into.
+								if ShowUpgradeDebug then VgerCore.Message("Empty slot found for this item") end
 								NewTableEntry = { ScaleName = ScaleName, LocalizedScaleName = Scale.LocalizedName or ScaleName, PercentUpgrade = PawnBigUpgradeThreshold }
 							elseif ThisValue > BestValue * 1.005 then
 								-- Hooray, it's an upgrade!  Add it to the table.
@@ -3842,6 +3870,7 @@ function PawnIsItemAnUpgrade(Item, DoNotRescan)
 										PercentUpgrade = PawnBigUpgradeThreshold
 									end
 								else
+									if ShowUpgradeDebug then VgerCore.Message("Normal upgrade situation for this slot") end
 									PercentUpgrade = Difference / (BestValue + PawnEpsilon) -- Epsilon is abused here to account for no-stat items.
 								end
 								if NewTableEntry then
