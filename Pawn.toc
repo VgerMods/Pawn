@@ -22,7 +22,7 @@
 
 ## X-Wago-ID: R4N2k46L
 
-VgerCore\VgerCore.lua
+PawnCore.lua
 
 Localization.Core.lua
 Localization.lua [AllowLoadTextLocale enUS]
