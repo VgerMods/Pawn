@@ -24,7 +24,7 @@
 
 VgerCore\VgerCore.lua
 
-Core.lua
+Localization.Core.lua
 Localization.lua [AllowLoadTextLocale enUS]
 Localization.deDE.lua [AllowLoadTextLocale deDE]
 Localization.es.lua [AllowLoadTextLocale esES, esMX]
