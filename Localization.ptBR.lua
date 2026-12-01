@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Clique para comparar com seus items.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t Este item é um upgrade para %d escalas.  Clique para comparar com seus items.",
 	["MissocketWorthwhileMessage"] = "   -- Mas é melhor usar somente %s gemas:",
-	["NeedNewerVgerCoreMessage"] = "O Pawn precisa de uma versão mais recente do VgerCore.  Por favor use a versão do VgerCore que veio com Pawn.",
 	["NewScaleDuplicateName"] = "Uma escala com esse nome já existe.  Digite o nome para sua escala:",
 	["NewScaleEnterName"] = "Digite o nome para sua escala:",
 	["NewScaleNoQuotes"] = "Uma escala não pode ter \" no nome.  Digite o nome para sua escala:",
@@ -726,7 +725,7 @@ PawnLocal.TooltipParsing = {
 	["WeaponDamageShadowExact"] = "?# [sS]ombra [dD]e [dD]ano$",
 }
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 
 	local TooltipParsing_Forever =
 	{
@@ -828,7 +827,7 @@ PawnLocal.Specs =
 
 -- Special case: wands actually use different text on live versus classic.
 -- So, patch things up here.
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_Classic =
 	{

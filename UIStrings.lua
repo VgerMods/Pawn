@@ -156,16 +156,16 @@ PawnStats = {}
 
 for i, Stat in pairs(PawnStatsUnfiltered) do
 	if	(Stat[6] == nil) or
-		(Stat[6].PawnStatClassic and VgerCore.IsClassic) or
-		(Stat[6].PawnStatForever and VgerCore.IsForever) or
-		(Stat[6].PawnStatBurningCrusade and VgerCore.IsBurningCrusade) or
-		(Stat[6].PawnStatWrath and VgerCore.IsWrath) or
-		(Stat[6].PawnStatCataclysm and VgerCore.IsCataclysm) or
-		(Stat[6].PawnStatMists and VgerCore.IsMists) or
-		(Stat[6].PawnStatDraenor and VgerCore.IsDraenor) or
-		(Stat[6].PawnStatLegion and VgerCore.IsLegion) or
-		(Stat[6].PawnStatBattle and VgerCore.IsBattle) or
-		(Stat[6].PawnStatMainline and VgerCore.IsShadowlandsOrLater) then
+		(Stat[6].PawnStatClassic and PawnCore.IsClassic) or
+		(Stat[6].PawnStatForever and PawnCore.IsForever) or
+		(Stat[6].PawnStatBurningCrusade and PawnCore.IsBurningCrusade) or
+		(Stat[6].PawnStatWrath and PawnCore.IsWrath) or
+		(Stat[6].PawnStatCataclysm and PawnCore.IsCataclysm) or
+		(Stat[6].PawnStatMists and PawnCore.IsMists) or
+		(Stat[6].PawnStatDraenor and PawnCore.IsDraenor) or
+		(Stat[6].PawnStatLegion and PawnCore.IsLegion) or
+		(Stat[6].PawnStatBattle and PawnCore.IsBattle) or
+		(Stat[6].PawnStatMainline and PawnCore.IsShadowlandsOrLater) then
 		Stat[6] = nil
 		tinsert(PawnStats, Stat)
 	end

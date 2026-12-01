@@ -36,7 +36,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Pulse para comparar con sus objetos.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t Este objeto es una mejora para %d escalas. Pulse para comparar con sus objetos.",
 	["MissocketWorthwhileMessage"] = "   -- Pero es mejor usar sólo gemas %s:",
-	["NeedNewerVgerCoreMessage"] = "Pawn necesita una versión más reciente de VgerCore. Por favor utilice la versión de VgerCore que vino con Pawn. ",
 	["NewScaleDuplicateName"] = "Ya existe una escala con ese nombre. Introduzca un nombre para su escala: ",
 	["NewScaleEnterName"] = "Introduzca un nombre para su escala: ",
 	["NewScaleNoQuotes"] = "Una escala no puede tener \" en su nombre. Introduzca un nombre para su escala: ",
@@ -839,7 +838,7 @@ if GetLocale() == "esES" then
 	PawnLocal.ThousandsSeparator = ""
 	PawnLocal.DecimalSeparator = ","
 
-	if VgerCore.IsWrath or VgerCore.IsCataclysm then
+	if PawnCore.IsWrath or PawnCore.IsCataclysm then
 		-- Wrath and Cataclysm Classic on esES have an incorrect LARGE_NUMBER_SEPERATOR.
 		PawnLocal.ThousandsSeparator = ","
 	end
@@ -865,7 +864,7 @@ if GetLocale() == "esES" then
 		PawnLocal.TooltipParsing[Key] = NewString
 	end
 
-	if VgerCore.IsClassic then
+	if PawnCore.IsClassic then
 
 		local TooltipParsing_ClassicEra =
 		{
@@ -881,7 +880,7 @@ if GetLocale() == "esES" then
 		end
 	end
 
-	if VgerCore.IsClassic or VgerCore.IsForever then
+	if PawnCore.IsClassic or PawnCore.IsForever then
 
 		local TooltipParsing_ClassicEra =
 		{
@@ -906,7 +905,7 @@ if GetLocale() == "esES" then
 		end
 	end
 
-	if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+	if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 		local TooltipParsing_Classic =
 		{
@@ -955,7 +954,7 @@ if GetLocale() == "esES" then
 		end
 	end
 
-	if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+	if PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 		local TooltipParsing_BurningCrusade =
 		{
@@ -975,7 +974,7 @@ if GetLocale() == "esES" then
 		end
 	end
 
-	if VgerCore.IsForever then
+	if PawnCore.IsForever then
 
 		local TooltipParsing_Forever =
 		{
@@ -1004,7 +1003,7 @@ if GetLocale() == "esES" then
 		end
 	end
 
-	if VgerCore.IsForever or VgerCore.IsDraenorOrLater or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+	if PawnCore.IsForever or PawnCore.IsDraenorOrLater or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 		PawnLocal.TooltipParsing.Block = "^%+?# bloqueo$"
 	end
 
@@ -1013,11 +1012,11 @@ elseif GetLocale() == "esMX" then
 	PawnLocal.ThousandsSeparator = ","
 	PawnLocal.DecimalSeparator = "."
 
-	if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+	if PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 		PawnLocal.TooltipParsing.Block = "^%+?# bloqueo$"
 	end
 
-	if VgerCore.IsForever then
+	if PawnCore.IsForever then
 
 		local TooltipParsing_Forever =
 		{

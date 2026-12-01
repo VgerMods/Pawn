@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "点击来同你的物品比较。|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t 对于 %d 属性权重来说这件物品有提升.点击来同你的物品进行比较.",
 	["MissocketWorthwhileMessage"] = "   -- 但是这最好只用  %s 宝石:",
-	["NeedNewerVgerCoreMessage"] = "Pawn 需要一个新版本的 VgerCore. 请使用Pawn内置的VgerCore",
 	["NewScaleDuplicateName"] = "这个名字已存在.  重新为你的属性权重起个名字:",
 	["NewScaleEnterName"] = "为你的属性权重起个名字:",
 	["NewScaleNoQuotes"] = "属性权重的名字不能有符号.  重新为你的属性权重起个名字:",
@@ -715,7 +714,7 @@ PawnLocal.TooltipParsing = {
 
 -- Special case: wands use different text on Classic.
 -- So, patch things up here.
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_Classic =
 	{
@@ -741,7 +740,7 @@ if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or Vger
 	end
 end
 
-if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_BurningCrusade =
 	{
@@ -756,7 +755,7 @@ if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or Vger
 	end
 end
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 
 	local TooltipParsing_Forever =
 	{

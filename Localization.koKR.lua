@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "자신의 아이템과 비교하려면 클릭하세요.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t 이 아이템은 %d 능력치 비율이 향상됩니다.  자신의 아이템과 비교하려면 클릭하세요.",
 	["MissocketWorthwhileMessage"] = "   -- 하지만 %s 보석만 사용하는게 낫습니다:",
-	["NeedNewerVgerCoreMessage"] = "Pawn은 VgerCore의 새로운 버전이 필요합니다. Pawn에 포함된 버전의 VgerCore를 사용해주세요.",
 	["NewScaleDuplicateName"] = "같은 이름의 능력치 비율이 있습니다. 능력치 비율의 이름을 입력하세요:",
 	["NewScaleEnterName"] = "능력치 비율의 이름을 입력하세요:",
 	["NewScaleNoQuotes"] = "이름에 \" (큰 따옴표)는 포함할 수 없습니다. 능력치 비율의 이름을 입력하세요:",
@@ -726,7 +725,7 @@ PawnLocal.TooltipParsing = {
 
 -- Special case: wands actually use different text on live versus classic.
 -- So, patch things up here.
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_Classic =
 	{
@@ -750,7 +749,7 @@ if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or Vger
 	end
 end
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 
 	local TooltipParsing_Forever =
 	{

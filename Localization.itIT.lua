@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Clicca per paragonare con i tuoi oggetti.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t Questo oggetto è un miglioramento per %d formule. Clicca per paragonare con i tuoi oggetti",
 	["MissocketWorthwhileMessage"] = "   -- Ma è meglio utilizzare solo gemme %s :",
-	["NeedNewerVgerCoreMessage"] = "Pawn ha bisogno di una nuova versione di VgerCore. Per favore usa la versione di VgerCore inclusa con Pawn.",
 	["NewScaleDuplicateName"] = "Una formula con questo nome esiste già. Inserisci un nome per la tua formula:",
 	["NewScaleEnterName"] = "Inserisci un nome per la tua formula:",
 	["NewScaleNoQuotes"] = "Una formula non può avere \" all'interno del nome. Inserisci un nome per la tua formula:",

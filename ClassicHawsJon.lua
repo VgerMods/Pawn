@@ -24,7 +24,7 @@ function PawnClassicScaleProvider_AddScales()
 	-- they don't require any further modification on Burning Crusade Classic (including prepatch) servers.
 	local HitRatingPer, SpellHitRatingPer, CritRatingPer, SpellCritRatingPer, HasteRatingPer, SpellHasteRatingPer, ExpertiseRatingPer, ArmorPenetrationPer, SpellPenetrationPer, DefenseRatingPer, DodgeRatingPer, ParryRatingPer, BlockRatingPer
 
-	if VgerCore.IsClassic or VgerCore.IsForever then
+	if PawnCore.IsClassic or PawnCore.IsForever then
 		HitRatingPer = 9.37931
 		SpellHitRatingPer = 8
 		CritRatingPer = 8.5
@@ -54,7 +54,7 @@ function PawnClassicScaleProvider_AddScales()
 		BlockRatingPer = 1
 	end
 
-	if VgerCore.IsClassic or VgerCore.IsBurningCrusade then
+	if PawnCore.IsClassic or PawnCore.IsBurningCrusade then
 
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
@@ -321,7 +321,7 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=1, Health=0.09, Hp5=2, Armor=0.02, DefenseRating=DefenseRatingPer*0.81, DodgeRating=DodgeRatingPer*0.7, ParryRating=ParryRatingPer*0.58, BlockRating=BlockRatingPer*0.59, BlockValue=0.35, ResilienceRating=0.2, AllResist=1, FireResist=0.2, FrostResist=0.2, ArcaneResist=0.2, ShadowResist=0.2, NatureResist=0.2, MetaSocketEffect=36, }
 		)
 
-	elseif VgerCore.IsForever then ------------------------------------------------------------
+	elseif PawnCore.IsForever then ------------------------------------------------------------
 
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
@@ -588,7 +588,7 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=1, Health=0.09, Hp5=2, Armor=0.02, DefenseRating=DefenseRatingPer*0.8, DodgeRating=DodgeRatingPer*0.7, ParryRating=ParryRatingPer*0.58, BlockRating=BlockRatingPer*0.59, BlockValue=0.35, ResilienceRating=0.2, AllResist=1, FireResist=0.2, FrostResist=0.2, ArcaneResist=0.2, ShadowResist=0.2, NatureResist=0.2, MetaSocketEffect=36, }
 		)
 
-	elseif VgerCore.IsWrath then ------------------------------------------------------------
+	elseif PawnCore.IsWrath then ------------------------------------------------------------
 
 		local Scale
 
@@ -920,7 +920,7 @@ function PawnClassicScaleProvider_AddScales()
 			MetaSocketEffect=35, }
 		)
 
-	elseif VgerCore.IsCataclysm then ------------------------------------------------------------
+	elseif PawnCore.IsCataclysm then ------------------------------------------------------------
 
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
@@ -1139,7 +1139,7 @@ function PawnClassicScaleProvider_AddScales()
 			{ Strength=1.4, Agility=0.26, Intellect=0, Stamina=12.442, Spirit=0, Armor=2.155, HitRating=0.736, CritRating=0.336, HasteRating=0.048, MasteryRating=7.415, ExpertiseRating=0.863, SpellPenetration=0, Ap=0.196, SpellPower=0, DodgeRating=4.801, ParryRating=4.801, BlockRating=0, ResilienceRating=0, Mp5=0, Hp5=0, ArcaneResist=0, FireResist=0, ShadowResist=0, NatureResist=0, FrostResist=0, FireSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, ArcaneSpellDamage=0, FrostSpellDamage=0, Dps=6.081, MetaSocketEffect=72, }
 		)
 
-	elseif VgerCore.IsMists then ------------------------------------------------------------
+	elseif PawnCore.IsMists then ------------------------------------------------------------
 
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
@@ -1380,7 +1380,7 @@ function PawnClassicScaleProvider_AddScales()
 		)
 
 	else
-		VgerCore.Fail("Failed to set up default Pawn scales because this isn't a supported version of the game.")
+		PawnCore.Fail("Failed to set up default Pawn scales because this isn't a supported version of the game.")
 		return
 	end
 
@@ -1398,7 +1398,7 @@ function PawnClassicScaleProvider_AddScales()
 	end
 	PawnClassicScaleProviderOptions.LastClass = Class
 
-	if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm then
+	if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm then
 		-- Since Pawn doesn't have an Automatic mode until Mists of Pandaria, enable the template scales when logging in for the first time
 		-- IF the player hasn't already added a non-provider scale.
 		-- For death knights only, do a one-time re-show on 2.6.5 since for some reason it wasn't working for some people.

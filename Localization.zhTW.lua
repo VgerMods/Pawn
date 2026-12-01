@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "點擊來同你的物品比較。|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t 對 %d 權重來說這件物品是個提升.點擊來與你的物品進行比較.",
 	["MissocketWorthwhileMessage"] = "   -- 但是這最好只用  %s 寶石:",
-	["NeedNewerVgerCoreMessage"] = "Pawn 需要一个新版本的 VgerCore. 請使用Pawn内置的VgerCore",
 	["NewScaleDuplicateName"] = "這個名字已存在.  重新為你的權重命名:",
 	["NewScaleEnterName"] = "為你的權重命名:",
 	["NewScaleNoQuotes"] = "權重不能有 \" 在他的名字中.  重新為你的權重命名:",
@@ -739,7 +738,7 @@ PawnLocal.TooltipParsing = {
 
 -- Special case: weapons actually use different text on live versus classic.
 -- So, patch things up here.
-if VgerCore.IsClassic or VgerCore.IsForever then
+if PawnCore.IsClassic or PawnCore.IsForever then
 
 	local TooltipParsing_Classic =
 	{
@@ -767,7 +766,7 @@ if VgerCore.IsClassic or VgerCore.IsForever then
 	end
 end
 
-if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_BurningCrusade =
 	{
@@ -801,7 +800,7 @@ if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or Vger
 	end
 end
 
-if VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_Wrath =
 	{
@@ -827,7 +826,7 @@ if VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
 	end
 end
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 
 	local TooltipParsing_Forever =
 	{

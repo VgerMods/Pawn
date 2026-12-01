@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Нажмите для сравнения с вашими вещами.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t Улучшение %d пунктов.  Нажмите для сравнения.",
 	["MissocketWorthwhileMessage"] = "   -- Но лучше использовать только %s камень:",
-	["NeedNewerVgerCoreMessage"] = "Pawn необходима новая версия VgerCore.  Пожалуйста, используйте версию VgerCore которая шла с Pawn.",
 	["NewScaleDuplicateName"] = "Шкала с таким именем уже существует. Введите имя шкалы:",
 	["NewScaleEnterName"] = "Введите имя шкалы:",
 	["NewScaleNoQuotes"] = "Шкала не может иметь в названии символ \". Введите имя шкалы:",
@@ -717,7 +716,7 @@ PawnLocal.TooltipParsing = {
 	["WeaponDamageShadowExact"] = "^# ед%. урона от темной магии$",
 }
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 
 	local TooltipParsing_Forever =
 	{
@@ -818,7 +817,7 @@ PawnLocal.Specs =
     },
 }
 
-if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm then
+if PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm then
 	PawnLocal.DecimalSeparator = ","
 	PawnLocal.ThousandsSeparator = ","
 end

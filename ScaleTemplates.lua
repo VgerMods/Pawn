@@ -11,7 +11,7 @@
 function PawnFindScaleTemplate(ClassID, SpecID)
 	local _, Template
 
-	if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+	if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 		for _, Template in pairs(PawnScaleTemplatesClassic) do
 			if Template.ClassID == ClassID then return Template end
 		end
@@ -21,7 +21,7 @@ function PawnFindScaleTemplate(ClassID, SpecID)
 		end
 	end
 
-	VgerCore.Fail("Failed to find a scale template for class " .. tostring(ClassID) .. " and spec " .. tostring(SpecID))
+	PawnCore.Fail("Failed to find a scale template for class " .. tostring(ClassID) .. " and spec " .. tostring(SpecID))
 end
 
 -- Returns a starter set of stat values for a given template row returned by PawnFindScaleTemplate.
@@ -31,7 +31,7 @@ function PawnGetStatValuesForTemplate(Template, NoStats)
 	if NoStats then
 		ScaleValues = {}
 	else
-		if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+		if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 			ScaleValues =
 			{
 				["Stamina"] = 0.01,
@@ -143,7 +143,7 @@ function PawnGetStatValuesForTemplate(Template, NoStats)
 			end
 
 			-- Wrath merged some stats together.
-			if VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+			if PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 				ScaleValues.SpellCritRating = nil
 				ScaleValues.SpellHitRating = nil
 				ScaleValues.SpellHasteRating = nil
@@ -153,7 +153,7 @@ function PawnGetStatValuesForTemplate(Template, NoStats)
 			end
 
 			-- Cataclysm removed a few more things.
-			if VgerCore.IsCataclysm or VgerCore.IsMists then
+			if PawnCore.IsCataclysm or PawnCore.IsMists then
 				ScaleValues.DefenseRating = nil
 				ScaleValues.BlockValue = nil
 				ScaleValues.HolySpellDamage = nil
@@ -191,7 +191,7 @@ function PawnGetStatValuesForTemplate(Template, NoStats)
 		for _, StatName in pairs(Template.UnusableStats) do
 			ScaleValues[StatName] = PawnIgnoreStatValue
 
-			if (VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists) and StatName == "IsShield" then
+			if (PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists) and StatName == "IsShield" then
 				ScaleValues.BlockRating = nil
 				ScaleValues.BlockValue = nil
 			end
@@ -694,17 +694,17 @@ PawnNeverUsableStats =
 	{  "IsWand", "IsBow", "IsCrossbow", "IsGun", "IsPolearm", "IsWarglaive", "IsOffHand", "IsPlate", "IsShield", "IsThrown", "IsRelic" },
 }
 
-if VgerCore.IsClassic or VgerCore.IsForever then
+if PawnCore.IsClassic or PawnCore.IsForever then
 	-- Shamans didn't learn to dual-wield until Burning Crusade.
 	tinsert(PawnNeverUsableStats[7], "IsOffHand")
 end
 
-if VgerCore.IsClassic or VgerCore.IsBurningCrusade then
+if PawnCore.IsClassic or PawnCore.IsBurningCrusade then
 	-- Rogues didn't learn to use axes until Wrath of the Lich King, but they can use them in Forever.
 	tinsert(PawnNeverUsableStats[4], "IsAxe")
 end
 
-if VgerCore.IsShadowlands or VgerCore.IsDragonflight or VgerCore.IsWarWithin then
+if PawnCore.IsShadowlands or PawnCore.IsDragonflight or PawnCore.IsWarWithin then
 	-- Demon Hunters could use daggers at Legion launch, but lost the ability in Shadowlands, and got it back again in Midnight patch 12.1.
 	tinsert(PawnNeverUsableStats[12], "IsDagger")
 end

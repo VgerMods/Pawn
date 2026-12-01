@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Cliquez pour comparer avec vos objets.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t cet objet est une amélioration de %d . clic pour comparer avec vos objets",
 	["MissocketWorthwhileMessage"] = "   -- Il est préférable de n'utiliser que des gemmes %s :",
-	["NeedNewerVgerCoreMessage"] = "Pawn a besoin d une version plus récente de VgerCore. utilisez s'il vous plaît la version de VgerCore inclue dans Pawn.",
 	["NewScaleDuplicateName"] = "Une échelle portant ce nom existe déjà. Entrez un nom pour votre échelle :",
 	["NewScaleEnterName"] = "Entrer un nom pour votre échelle:",
 	["NewScaleNoQuotes"] = "une échelle ne peut avoir \" dans son nom. Entrer un nouveau nom pour votre échelle:",
@@ -712,18 +711,18 @@ PawnLocal.TooltipParsing = {
 -- Special case: wands actually use different text on live versus classic.
 -- So, patch things up here.
 
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade then
 	PawnLocal.ThousandsSeparator = "NBSP"
 	PawnLocal.DecimalSeparator = "."
-elseif VgerCore.IsWrath then
+elseif PawnCore.IsWrath then
 	PawnLocal.ThousandsSeparator = ""
 	PawnLocal.DecimalSeparator = ","
-elseif VgerCore.IsCataclysm or VgerCore.IsMists then
+elseif PawnCore.IsCataclysm or PawnCore.IsMists then
 	PawnLocal.ThousandsSeparator = " "
 	PawnLocal.DecimalSeparator = ","
 end
 
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 	local TooltipParsing_Classic =
 	{
 		["WeaponDamageArcane"] = "^Dégâts %(Arcanes%) : # %- #$",
@@ -746,7 +745,7 @@ if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or Vger
 	end
 end
 
-if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 
 	local TooltipParsing_BurningCrusade =
 	{
@@ -760,7 +759,7 @@ if VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or Vger
 	end
 end
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 
 	local TooltipParsing_Forever =
 	{

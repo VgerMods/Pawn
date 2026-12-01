@@ -427,7 +427,7 @@ for _, Regex in pairs(PawnRegexes) do
 	if Regex[1] == "" or Regex[1] == "^UNUSED$" then
 		RemovedCount = RemovedCount + 1
 	elseif Regex[1] == nil then
-		VgerCore.Fail("Localization error in regex table for " .. tostring(Regex[2]) .. " AFTER \"" .. VgerCore.Color.Blue .. PawnEscapeString(tostring(LastRegex)) .. "|r\".")
+		PawnCore.Fail("Localization error in regex table for " .. tostring(Regex[2]) .. " AFTER \"" .. PawnCore.Color.Blue .. PawnEscapeString(tostring(LastRegex)) .. "|r\".")
 	else
 		tinsert(FilteredRegexes, Regex)
 		KeptCount = KeptCount + 1
@@ -435,4 +435,4 @@ for _, Regex in pairs(PawnRegexes) do
 	end
 end
 PawnRegexes = FilteredRegexes
---VgerCore.Message("Performance boost: removed " .. RemovedCount .. " regexes (" .. floor(100 * RemovedCount / (RemovedCount + KeptCount)) .. "%)")
+--PawnCore.Message("Performance boost: removed " .. RemovedCount .. " regexes (" .. floor(100 * RemovedCount / (RemovedCount + KeptCount)) .. "%)")

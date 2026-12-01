@@ -1662,7 +1662,7 @@
 
 		<Scripts>
 			<OnLoad>
-				--VgerCore.Message("Pawn initialization: PawnFrame:OnLoad")
+				--PawnCore.Message("Pawn initialization: PawnFrame:OnLoad")
 				tinsert(UISpecialFrames, self:GetName()) -- closes when you press Escape
 				self:RegisterEvent("ADDON_LOADED")
 				self:RegisterEvent("PLAYER_LOGIN")
@@ -1672,10 +1672,10 @@
 				self:RegisterEvent("GROUP_ROSTER_UPDATE")
 				self:RegisterEvent("MERCHANT_UPDATE")
 				-- These events don't exist on Classic versions.
-				if VgerCore.SpecsExist then
+				if PawnCore.SpecsExist then
 					self:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
 				end
-				if VgerCore.ArtifactsExist then
+				if PawnCore.ArtifactsExist then
 					self:RegisterEvent("ARTIFACT_UPDATE")
 				end
 

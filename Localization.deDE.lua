@@ -35,7 +35,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Klicke, um deine Gegenstände zu vergleichen.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t Dieser Gegenstand verbessert deine Wertung um %d.  Klicke, um deine Gegenstände zu vergleichen.",
 	["MissocketWorthwhileMessage"] = "   -- Aber es ist besser nur %s Edelsteine zu verwenden:",
-	["NeedNewerVgerCoreMessage"] = "Pawn benötigt eine neuere Version von VgerCore.  Bitte benutze die Version von VgerCore, die mit Pawn heruntergeladen wurde.",
 	["NewScaleDuplicateName"] = "Eine Wertung mit diesem Namen existiert bereits. Gib einen gültigen Namen für diene Wertung ein:",
 	["NewScaleEnterName"] = "Gib einen gültigen Namen für diene Wertung ein:",
 	["NewScaleNoQuotes"] = "Eine Wertung darf keine Anführungszeichen (\") enthalten. Gib einen gültigen Namen für diene Wertung ein:",
@@ -702,16 +701,16 @@ PawnLocal.TooltipParsing = {
 
 -- Special case: weapon speed and Mail use different words on Classic.
 -- So, patch things up here.
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm then
 	PawnLocal.Mail = "Schwere Rüstung"
 	PawnLocal.MailInfo = "Punkte, die zugewiesen werden sollen, wenn der Gegenstand Schwere Rüstung ist."
 	PawnLocal.TooltipParsing.Mail = "^Schwere Rüstung$"
 end
-if VgerCore.IsClassic or VgerCore.IsForever or VgerCore.IsBurningCrusade or VgerCore.IsWrath or VgerCore.IsCataclysm or VgerCore.IsMists then
+if PawnCore.IsClassic or PawnCore.IsForever or PawnCore.IsBurningCrusade or PawnCore.IsWrath or PawnCore.IsCataclysm or PawnCore.IsMists then
 	PawnLocal.TooltipParsing.Speed = "^Tempo #$"
 end
 
-if VgerCore.IsForever then
+if PawnCore.IsForever then
 	local TooltipParsing_Forever =
 	{
 		["ArcaneSpellDamage2"] = "^Anlegen: Erhöht den von Arkanzaubern und -effekten verursachten Schaden um bis zu #%.$",

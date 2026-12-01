@@ -36,7 +36,6 @@ PawnLocal =
 	["LootUpgradeAdvisorHeader"] = "Click to compare with your items.|n",
 	["LootUpgradeAdvisorHeaderMany"] = "|TInterface\\AddOns\\Pawn\\Textures\\UpgradeArrow:0|t This item is an upgrade for %d scales.  Click to compare with your items.",
 	["MissocketWorthwhileMessage"] = "   -- But it's better to use only %s gems:",
-	["NeedNewerVgerCoreMessage"] = "Pawn needs a newer version of VgerCore.  Please use the version of VgerCore that came with Pawn.",
 	["NewScaleDuplicateName"] = "A scale with that name already exists.  Enter a name for your scale:",
 	["NewScaleEnterName"] = "Enter a name for your scale:",
 	["NewScaleNoQuotes"] = "A scale can't have \" in its name.  Enter a name for your scale:",
