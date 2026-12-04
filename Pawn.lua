@@ -238,9 +238,6 @@ function PawnInitialize()
 	-- will be set to default values.  If upgrading, only missing options will be set to default values.
 	PawnInitializeOptions()
 
-	-- Check for and set default keybindings.
-	PawnSetDefaultKeybindings()
-
 	-- Adjust UI elements.
 	PawnUI_InventoryPawnButton_Move()
 
@@ -809,12 +806,12 @@ end
 
 -- Once per new version of Pawn that adds keybindings, bind the new actions to default keys.
 function PawnSetDefaultKeybindings()
+	-- PawnUIFrame's OnLoad registers this to be called after BINDINGS_LOADED and a couple of other events have fired.
+	-- Bail out if something else calls this at the wrong time.
+	if not PawnCommon then PawnCore.Fail("Can't set keybindings until Pawn starts to initialize.") return end
+
 	-- SaveBindings doesn't work on WoW Classic.
 	if not PawnCore.IsForever and not PawnCore.IsDraenorOrLater then return end
-
-	-- It's possible that this will happen before the main initialization code, so we need to ensure that the
-	-- default Pawn options have been set already.  Doing this multiple times is harmless.
-	if not PawnCommon then PawnCore.Fail("Can't set keybindings until Pawn starts to initialize.") return end
 
 	if PawnOptions.LastKeybindingsSet == nil then PawnOptions.LastKeybindingsSet = 0 end
 	local BindingsWereSet = false

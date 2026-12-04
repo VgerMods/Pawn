@@ -1671,6 +1671,7 @@
 				self:RegisterEvent("ITEM_LOCKED")
 				self:RegisterEvent("GROUP_ROSTER_UPDATE")
 				self:RegisterEvent("MERCHANT_UPDATE")
+				if EventUtil and EventUtil.ContinueAfterAllEvents then EventUtil.ContinueAfterAllEvents(PawnSetDefaultKeybindings, "PLAYER_ENTERING_WORLD", "VARIABLES_LOADED", "BINDINGS_LOADED") end
 				-- These events don't exist on Classic versions.
 				if PawnCore.SpecsExist then
 					self:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
