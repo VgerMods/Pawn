@@ -72,6 +72,8 @@ If you copy and paste that for me, I can see the same item on my computer, and t
 
 ## Updates
 
+### Version 2.14.13
+
 ### Version 2.14.12
 
 * Forever, Classic Era, and Burning Crusade Classic: The "Rogue: Off Hand" scale is no longer shown by default for rogues.
