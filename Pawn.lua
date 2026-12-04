@@ -33,7 +33,6 @@ local PawnIncompatibleAddons =
 	["ClassCodex"] = "Class Codex",
 	["CombatNumbersSeparator"] = "Combat Numbers Separator",
 	["FreeUI"] = "FreeUI",
-	["SpellPowerCoefficients"] = "SpellPowerCoefficients",
 }
 
 -- Name of our private tooltip defined in PawnUI.xml
