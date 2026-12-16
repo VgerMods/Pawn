@@ -323,12 +323,17 @@ function PawnClassicScaleProvider_AddScales()
 
 	elseif PawnCore.IsForever then ------------------------------------------------------------
 
+		-- Balance and Feral (Damage) scales: wowsims/forever v1.0.64 (2026-12-16), measured on the sim's Balance preset and its
+		-- Cat gear, talents and rotation. Stats: paired-seed finite differences, normalized to SpellDamage = 1 (Balance) and
+		-- Agility = 1 (Feral). Hit, crit and haste are per 1% as Forever tooltips show them and count for melee and spells alike,
+		-- so the Spell* ratings repeat them. Cat attacks scale with weapon DPS but not weapon speed.
+		-- Feral (Tank), Restoration, Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			11, -- Druid
 			1, -- Balance
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.6, Mana=0.032, Spirit=0.7, Mp5=1, Healing=0, SpellDamage=1, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0.64, ShadowSpellDamage=0, NatureSpellDamage=0.43, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*1.21, SpellCritRating=SpellCritRatingPer*0.9, SpellHasteRating=SpellHasteRatingPer*0.8, SpellPenetration=SpellPenetrationPer*0.21,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=11.15, ExpertiseRating=ExpertiseRatingPer*0, CritRating=10.11, HasteRating=9.74, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.213, Mana=0.032, Spirit=0.013, Mp5=0.043, Healing=0, SpellDamage=1.00, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0.64, ShadowSpellDamage=0, NatureSpellDamage=0.36, HolySpellDamage=0, SpellPower=0, SpellHitRating=11.15, SpellCritRating=10.11, SpellHasteRating=9.74, SpellPenetration=2.049,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -336,8 +341,8 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			11, -- Druid
 			2, -- Feral (Damage)
-			{ Strength=1.3, Agility=1, Dps=0, MeleeDps=6, RangedDps=0, Ap=0.4, Rap=0, FeralAp=0.4, HitRating=HitRatingPer*0.61, ExpertiseRating=ExpertiseRatingPer*0.61, CritRating=CritRatingPer*0.60, HasteRating=HasteRatingPer*0.43, ArmorPenetration=ArmorPenetrationPer*0.4,
-			Intellect=0.1, Mana=0.009, Spirit=0.05, Mp5=0.3, Healing=0.025, SpellDamage=0, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0, SpellCritRating=SpellCritRatingPer*0, SpellHasteRating=SpellHasteRatingPer*0, SpellPenetration=SpellPenetrationPer*0,
+			{ Strength=0.861, Agility=1.00, Dps=0, MeleeDps=3.14, RangedDps=0, Ap=0.357, Rap=0, FeralAp=0.36, HitRating=8.00, ExpertiseRating=7.70, CritRating=11.09, HasteRating=4.24, ArmorPenetration=0.127, MeleeMaxDamage=0.000, MeleeMinDamage=0.000,
+			Intellect=0.036, Mana=0.009, Spirit=0.005, Mp5=0.031, Healing=0.025, SpellDamage=0, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=8.00, SpellCritRating=11.09, SpellHasteRating=4.24, SpellPenetration=SpellPenetrationPer*0,
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.02, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -392,12 +397,17 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
+		-- Mage scales: wowsims/forever v1.0.64 (2026-12-16), measured on the sim's six preset builds: Arcane from Arcane and Arcane
+		-- Fire, Fire from Fire and FFB, Frost from Frost Incin and Frost Med. Stats: paired-seed finite differences, normalized to
+		-- SpellDamage = 1. Hit, crit and haste are per 1% as Forever tooltips show them and count for melee and spells alike, so the
+		-- Spell* ratings repeat them; hit is its value below the hit cap (the presets sit above it). Spell penetration is per point.
+		-- Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			8, -- Mage
 			1, -- Arcane
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.6, Mana=0.035, Spirit=0.5, Mp5=0.75, Healing=0, SpellDamage=1, FireSpellDamage=0.1, FrostSpellDamage=0.1, ArcaneSpellDamage=0.95, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.87, SpellCritRating=SpellCritRatingPer*0.6, SpellHasteRating=SpellHasteRatingPer*0.59, SpellPenetration=SpellPenetrationPer*0.09,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=13.50, ExpertiseRating=ExpertiseRatingPer*0, CritRating=9.98, HasteRating=10.08, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.870, Mana=0.035, Spirit=0.238, Mp5=0.181, Healing=0, SpellDamage=1.00, FireSpellDamage=0.25, FrostSpellDamage=0.00, ArcaneSpellDamage=0.75, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=13.50, SpellCritRating=9.98, SpellHasteRating=10.08, SpellPenetration=2.649,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -405,8 +415,8 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			8, -- Mage
 			2, -- Fire
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.45, Mana=0.035, Spirit=0.5, Mp5=0.75, Healing=0, SpellDamage=1, FireSpellDamage=0.95, FrostSpellDamage=0.32, ArcaneSpellDamage=0.168, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.93, SpellCritRating=SpellCritRatingPer*0.9, SpellHasteRating=SpellHasteRatingPer*0.82, SpellPenetration=SpellPenetrationPer*0.09,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=17.25, ExpertiseRating=ExpertiseRatingPer*0, CritRating=13.38, HasteRating=7.81, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.572, Mana=0.035, Spirit=0.530, Mp5=0.541, Healing=0, SpellDamage=1.00, FireSpellDamage=0.94, FrostSpellDamage=0.00, ArcaneSpellDamage=0.06, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=17.25, SpellCritRating=13.38, SpellHasteRating=7.81, SpellPenetration=2.331,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -414,8 +424,8 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			8, -- Mage
 			3, -- Frost
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.45, Mana=0.035, Spirit=0.5, Mp5=0.75, Healing=0, SpellDamage=1, FireSpellDamage=0.05, FrostSpellDamage=0.95, ArcaneSpellDamage=0.13, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*1.22, SpellCritRating=SpellCritRatingPer*0.7, SpellHasteRating=SpellHasteRatingPer*0.63, SpellPenetration=SpellPenetrationPer*0.07,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=15.32, ExpertiseRating=ExpertiseRatingPer*0, CritRating=10.09, HasteRating=11.02, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.398, Mana=0.035, Spirit=0.296, Mp5=0.454, Healing=0, SpellDamage=1.00, FireSpellDamage=0.00, FrostSpellDamage=1.00, ArcaneSpellDamage=0.00, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=15.32, SpellCritRating=10.09, SpellHasteRating=11.02, SpellPenetration=2.207,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -437,12 +447,17 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=1, Health=0.09, Hp5=2, Armor=0.02, DefenseRating=DefenseRatingPer*0.7, DodgeRating=DodgeRatingPer*0.7, ParryRating=ParryRatingPer*0.6, BlockRating=BlockRatingPer*0.8, BlockValue=0.15, ResilienceRating=0.2, AllResist=1, FireResist=0.2, FrostResist=0.2, ArcaneResist=0.2, ShadowResist=0.2, NatureResist=0.2, MetaSocketEffect=36, }
 		)
 
+		-- Retribution scale: wowsims/forever v1.0.64 (2026-12-16), the average of the sim's Unsealed Wrath and Holy Shock
+		-- presets. Stats: paired-seed finite differences, normalized to Strength = 1. Hit, crit and haste are per 1% as Forever
+		-- tooltips show them and count for melee and spells alike, so the Spell* ratings repeat them; hit is its value below the
+		-- hit cap. Weapon DPS and damage are fitted to sim weapon speed tests (slower two-handers hit much harder).
+		-- Holy, Protection, Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			2, -- Paladin
 			3, -- Retribution
-			{ Strength=1, Agility=0.4, Dps=0, MeleeDps=6, RangedDps=0, Ap=0.45, Rap=0, FeralAp=0, HitRating=HitRatingPer*0.84, ExpertiseRating=ExpertiseRatingPer*0.6, CritRating=CritRatingPer*0.7, HasteRating=HasteRatingPer*0.25, ArmorPenetration=ArmorPenetrationPer*0.09,
-			Intellect=0.6, Mana=0.032, Spirit=0.05, Mp5=1, Healing=0, SpellDamage=0.5, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0.5, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.21, SpellCritRating=SpellCritRatingPer*0.12, SpellHasteRating=SpellHasteRatingPer*0.04, SpellPenetration=SpellPenetrationPer*0.015,
+			{ Strength=1.000, Agility=0.77, Dps=0, MeleeDps=-1.93, RangedDps=0, Ap=0.408, Rap=0, FeralAp=0, HitRating=28.73, ExpertiseRating=21.30, CritRating=16.21, HasteRating=10.44, ArmorPenetration=0.090, MeleeMaxDamage=1.065, MeleeMinDamage=1.065,
+			Intellect=0.674, Mana=0.032, Spirit=-0.002, Mp5=0.016, Healing=0, SpellDamage=0.90, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0.75, SpellPower=0, SpellHitRating=28.73, SpellCritRating=16.21, SpellHasteRating=10.44, SpellPenetration=SpellPenetrationPer*0.015,
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -464,12 +479,16 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
+		-- Shadow scale: wowsims/forever v1.0.64 (2026-12-16), measured on the sim's Shadow preset. Stats: paired-seed finite
+		-- differences, normalized to SpellDamage = 1. Hit, crit and haste are per 1% as Forever tooltips show them and count for
+		-- melee and spells alike, so the Spell* ratings repeat them; haste is its average over 5% either way. Spell penetration is
+		-- per point. Discipline, Holy, Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			5, -- Priest
 			3, -- Shadow
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.5, Mana=0.02, Spirit=0.7, Mp5=1.5, Healing=0, SpellDamage=1, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=1, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.9, SpellCritRating=SpellCritRatingPer*0.76, SpellHasteRating=SpellHasteRatingPer*0.65, SpellPenetration=SpellPenetrationPer*0.08,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=10.82, ExpertiseRating=ExpertiseRatingPer*0, CritRating=13.80, HasteRating=4.21, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.265, Mana=0.02, Spirit=0.005, Mp5=0.012, Healing=0, SpellDamage=1.00, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=1.00, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=10.82, SpellCritRating=13.80, SpellHasteRating=4.21, SpellPenetration=3.231,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -518,12 +537,17 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.12, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		).LocalizedName = select(1, PawnGetClassInfo(4)) .. ": " .. SECONDARYHANDSLOT
 
+		-- Elemental and Enhancement scales: wowsims/forever v1.0.64 (2026-12-16), measured on each spec's preset. Stats:
+		-- paired-seed finite differences, normalized to SpellDamage = 1 (Elemental) and Strength = 1 (Enhancement). Hit, crit and
+		-- haste are per 1% as Forever tooltips show them and count for melee and spells alike, so the Spell* ratings repeat them;
+		-- hit is its value below the hit cap. Weapon DPS and damage are fitted to sim weapon speed tests (slower is better).
+		-- Restoration, Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			7, -- Shaman
 			1, -- Elemental
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.6, Mana=0.024, Spirit=0.8, Mp5=1.3, Healing=0, SpellDamage=1, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=1, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.7, SpellCritRating=SpellCritRatingPer*0.9, SpellHasteRating=SpellHasteRatingPer*0.7, SpellPenetration=SpellPenetrationPer*0.28,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=15.62, ExpertiseRating=ExpertiseRatingPer*0, CritRating=9.74, HasteRating=11.60, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.236, Mana=0.024, Spirit=0.063, Mp5=0.180, Healing=0, SpellDamage=1.00, FireSpellDamage=0.11, FrostSpellDamage=0.00, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0.89, HolySpellDamage=0, SpellPower=0, SpellHitRating=15.62, SpellCritRating=9.74, SpellHasteRating=11.60, SpellPenetration=2.073,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.12, BlockRating=BlockRatingPer*0.01, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -531,8 +555,8 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			7, -- Shaman
 			2, -- Enhancement
-			{ Strength=1, Agility=0.3, Dps=0, MeleeDps=6, RangedDps=0, Ap=0.42, Rap=0, FeralAp=0, HitRating=HitRatingPer*0.7, ExpertiseRating=ExpertiseRatingPer*1.5, CritRating=CritRatingPer*0.9, HasteRating=HasteRatingPer*0.6, ArmorPenetration=ArmorPenetrationPer*0.16,
-			Intellect=0.6, Mana=0.032, Spirit=0.5, Mp5=1.2, Healing=0, SpellDamage=0.3, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0.3, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.223, SpellCritRating=SpellCritRatingPer*0.326, SpellHasteRating=SpellHasteRatingPer*0.08, SpellPenetration=SpellPenetrationPer*0.11,
+			{ Strength=1.000, Agility=0.69, Dps=0, MeleeDps=3.73, RangedDps=0, Ap=0.455, Rap=0, FeralAp=0, HitRating=34.82, ExpertiseRating=22.44, CritRating=19.74, HasteRating=13.24, ArmorPenetration=0.163, MeleeMaxDamage=0.366, MeleeMinDamage=0.366,
+			Intellect=1.049, Mana=0.032, Spirit=0.003, Mp5=0.042, Healing=0, SpellDamage=0.88, FireSpellDamage=0.34, FrostSpellDamage=0.02, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0.45, HolySpellDamage=0, SpellPower=0, SpellHitRating=34.82, SpellCritRating=19.74, SpellHasteRating=13.24, SpellPenetration=SpellPenetrationPer*0.11,
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -545,12 +569,17 @@ function PawnClassicScaleProvider_AddScales()
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0.01, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
+		-- Warlock scales: wowsims/forever v1.0.64 (2026-12-16), measured on the sim's five preset builds: Affliction from Aff
+		-- (Wrack) and SM/Ruin, Demonology from its Fire Brand and Shadow Brand builds, Destruction from Destro. Stats: paired-seed
+		-- finite differences, normalized to SpellDamage = 1. Hit, crit and haste are per 1% as Forever tooltips show them and count
+		-- for melee and spells alike, so the Spell* ratings repeat them. Spell penetration is per point.
+		-- Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			9, -- Warlock
 			1, -- Affliction
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.6, Mana=0.03, Spirit=0.4, Mp5=1, Healing=0, SpellDamage=1, FireSpellDamage=0.35, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0.91, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.8, SpellCritRating=SpellCritRatingPer*0.7, SpellHasteRating=SpellHasteRatingPer*0.8, SpellPenetration=SpellPenetrationPer*0.2,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=8.25, ExpertiseRating=ExpertiseRatingPer*0, CritRating=10.89, HasteRating=5.94, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.356, Mana=0.03, Spirit=0.102, Mp5=0.299, Healing=0, SpellDamage=1.00, FireSpellDamage=0.05, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0.95, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=8.25, SpellCritRating=10.89, SpellHasteRating=5.94, SpellPenetration=0.842,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -558,8 +587,8 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			9, -- Warlock
 			2, -- Demonology
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.6, Mana=0.03, Spirit=0.4, Mp5=1, Healing=0, SpellDamage=1, FireSpellDamage=0.80, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0.8, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.8, SpellCritRating=SpellCritRatingPer*0.7, SpellHasteRating=SpellHasteRatingPer*0.7, SpellPenetration=SpellPenetrationPer*0.2,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=13.06, ExpertiseRating=ExpertiseRatingPer*0, CritRating=9.40, HasteRating=7.21, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.347, Mana=0.03, Spirit=0.110, Mp5=0.320, Healing=0, SpellDamage=1.00, FireSpellDamage=0.42, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0.58, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=13.06, SpellCritRating=9.40, SpellHasteRating=7.21, SpellPenetration=1.441,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
@@ -567,16 +596,22 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			9, -- Warlock
 			3, -- Destruction
-			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=HitRatingPer*0, ExpertiseRating=ExpertiseRatingPer*0, CritRating=CritRatingPer*0, HasteRating=HasteRatingPer*0, ArmorPenetration=ArmorPenetrationPer*0,
-			Intellect=0.6, Mana=0.03, Spirit=0.4, Mp5=1, Healing=0, SpellDamage=1, FireSpellDamage=0.6, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0.8, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0.8, SpellCritRating=SpellCritRatingPer*0.9, SpellHasteRating=SpellHasteRatingPer*0.9, SpellPenetration=SpellPenetrationPer*0.2,
+			{ Strength=0, Agility=0.05, Dps=0, MeleeDps=0, RangedDps=0, Ap=0, Rap=0, FeralAp=0, HitRating=11.46, ExpertiseRating=ExpertiseRatingPer*0, CritRating=10.05, HasteRating=7.83, ArmorPenetration=ArmorPenetrationPer*0,
+			Intellect=0.325, Mana=0.03, Spirit=0.145, Mp5=0.291, Healing=0, SpellDamage=1.00, FireSpellDamage=0.66, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0.34, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=11.46, SpellCritRating=10.05, SpellHasteRating=7.83, SpellPenetration=2.696,
 			Stamina=0.1, Health=0.01, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
 
+		-- Warrior scales: wowsims/forever v1.0.64 (2026-12-16), measured on the sim's preset builds: Arms from its build, Fury as
+		-- the average of its dual-wield and two-hander builds. Stats: paired-seed finite differences, normalized to Strength = 1.
+		-- Hit, crit, haste and expertise are per 1% as Forever tooltips show them, written as numbers rather than through the
+		-- *RatingPer multipliers above; hit is its value below the hit cap. Weapon DPS and damage are fitted to sim weapon speed
+		-- tests (slower main hands hit harder); off-hand-only weapons get the dual-wield build's off-hand value.
+		-- Protection, Stamina and the defensive stats are unchanged: the sim measures damage only.
 		PawnAddPluginScaleFromTemplate(
 			ScaleProviderName,
 			1, -- Warrior
 			1, -- Arms
-			{ Strength=1, Agility=0.69, Dps=0, MeleeDps=6, RangedDps=0, Ap=0.45, Rap=0, FeralAp=0, HitRating=HitRatingPer*0.8, ExpertiseRating=ExpertiseRatingPer*1, CritRating=CritRatingPer*0.85, HasteRating=HasteRatingPer*0.6, ArmorPenetration=ArmorPenetrationPer*0.5,
+			{ Strength=1, Agility=0.83, Dps=0, MeleeDps=-1.45, RangedDps=0, Ap=0.455, Rap=0, FeralAp=0, HitRating=21.56, ExpertiseRating=8.59, CritRating=15.50, HasteRating=6.21, ArmorPenetration=0.216, MeleeMaxDamage=1.256, MeleeMinDamage=1.256,
 			Intellect=0, Mana=0, Spirit=0.05, Mp5=0, Healing=0, SpellDamage=0, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0, SpellCritRating=SpellCritRatingPer*0, SpellHasteRating=SpellHasteRatingPer*0, SpellPenetration=SpellPenetrationPer*0,
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.05, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
@@ -585,7 +620,7 @@ function PawnClassicScaleProvider_AddScales()
 			ScaleProviderName,
 			1, -- Warrior
 			2, -- Fury
-			{ Strength=1, Agility=0.57, Dps=0, MeleeDps=6, RangedDps=0, Ap=0.45, Rap=0, FeralAp=0, HitRating=HitRatingPer*0.8, ExpertiseRating=ExpertiseRatingPer*0.7, CritRating=CritRatingPer*0.8, HasteRating=HasteRatingPer*0.7, ArmorPenetration=ArmorPenetrationPer*0.47,
+			{ Strength=1, Agility=0.84, Dps=0, MeleeDps=-0.34, RangedDps=0, Ap=0.455, Rap=0, FeralAp=0, HitRating=21.79, ExpertiseRating=11.30, CritRating=15.66, HasteRating=8.99, ArmorPenetration=0.201, MeleeMaxDamage=0.930, MeleeMinDamage=0.930, OffHandMaxDamage=-0.930, OffHandMinDamage=-0.930, OffHandDps=1.955,
 			Intellect=0, Mana=0, Spirit=0.05, Mp5=0, Healing=0, SpellDamage=0, FireSpellDamage=0, FrostSpellDamage=0, ArcaneSpellDamage=0, ShadowSpellDamage=0, NatureSpellDamage=0, HolySpellDamage=0, SpellPower=0, SpellHitRating=SpellHitRatingPer*0, SpellCritRating=SpellCritRatingPer*0, SpellHasteRating=SpellHasteRatingPer*0, SpellPenetration=SpellPenetrationPer*0,
 			Stamina=0.3, Health=0.03, Hp5=1, Armor=0.005, DefenseRating=DefenseRatingPer*0.05, DodgeRating=DodgeRatingPer*0.05, ParryRating=ParryRatingPer*0.12, BlockRating=BlockRatingPer*0, BlockValue=0, ResilienceRating=0.2, AllResist=0.2, FireResist=0.04, FrostResist=0.04, ArcaneResist=0.04, ShadowResist=0.04, NatureResist=0.04, MetaSocketEffect=36, }
 		)
